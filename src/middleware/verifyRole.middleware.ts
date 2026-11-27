@@ -1,5 +1,4 @@
 import { NextFunction, Request, Response } from "express";
-import auth from "./auth.middleware";
 import sentResponse from "../utils/sentResponse";
 
 const verifyRole = (...roles: string[])=>{
