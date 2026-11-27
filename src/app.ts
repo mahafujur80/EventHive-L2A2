@@ -1,0 +1,30 @@
+import express, { Application, Request, Response } from "express";
+import cors from "cors";
+import globalErrorHandler from "./middleware/error.middleware";
+import { authRouter } from "./module/auth/auth.route";
+import { eventsRouter } from "./module/events/events.route";
+
+
+const app:Application = express();
+
+app.use(express.json());
+app.use(express.text());
+app.use(express.urlencoded({extended: true}));
+app.use(cors({origin: "*"}));
+
+
+// routes
+app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/events", eventsRouter);
+
+
+app.get("/", (req:Request, res:Response)=>{
+    res.status(200).json({
+        success: true,
+        message: "your server is running..",
+        author: "munna",
+    })
+})
+
+app.use(globalErrorHandler);
+export default app;
