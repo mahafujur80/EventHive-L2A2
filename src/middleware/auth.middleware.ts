@@ -19,7 +19,7 @@ const auth = async (req: Request, res: Response, next: NextFunction) => {
 
     const user = await  pool.query(`
         SELECT * FROM users WHERE email=$1
-        `, decoded.email);
+        `,[decoded.email]);
     if(user.rowCount === 0){
         sentResponse(res, {
         statusCode: 404,

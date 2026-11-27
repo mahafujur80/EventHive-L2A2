@@ -5,6 +5,7 @@ import { eventService } from "./events.service";
 
 const createEvent = async (req: Request, res: Response, next: NextFunction) => {
   try {
+    
     const {id} = req.user!;  //? type assertion
 
     const result = await eventService.createEventIntoDB(req.body, Number(id));

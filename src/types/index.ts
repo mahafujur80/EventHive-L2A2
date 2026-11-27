@@ -5,3 +5,11 @@ export type ResType <T> = {
     data?: T,
     error?: any
 };
+
+
+export type Roles = "attendee" | "organizer"
+
+export const userRole = {
+    attendee: "attendee",
+    organizer: "organizer"
+} as const;

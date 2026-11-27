@@ -28,15 +28,16 @@ const logInUserIntoDB = async (payload: {
     `,[email],
   );
 
-  const matchPassword = await bcrypt.compare(password, user.rows[0].password);
-
-  delete user.rows[0].password;
-
   if (user.rowCount === 0) {
     throw new Error("user not found");
-  } else if (!matchPassword) {
+  }
+  const matchPassword = await bcrypt.compare(password, user.rows[0].password);
+
+  if (!matchPassword) {
     throw new Error("Invalid Credential Provide");
   }
+  
+  delete user.rows[0].password;
 
   const jwtPayload = {
     id: user.rows[0].id,
