@@ -10,7 +10,9 @@ const verifyRole = (...roles: Roles[])=>{
             success:false,
             message: "Forbidden: You don't have access!"
         })
-        }
+        };
+
+        next()
     }
 };
 

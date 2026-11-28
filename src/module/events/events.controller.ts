@@ -26,6 +26,30 @@ const createEvent = async (req: Request, res: Response, next: NextFunction) => {
   }
 };
 
+
+const getAllEvent = async(req:Request, res:Response)=>{
+try {
+  const {search} = req.query;
+  const result = await eventService.getAllEventFromDB(search as string)
+
+  sentResponse(res, {
+      statusCode: 200,
+      success: true,
+      message: "Event Retrieve Successfully",
+      data: result.rows,
+    });
+} catch (error) {
+
+  sentResponse(res, {
+      statusCode: 500,
+      success: false,
+      message: error instanceof Error ? error.message : "Internal Server Error",
+      error: error,
+    });
+}
+};
+
 export const eventController = {
     createEvent,
+    getAllEvent
 }
