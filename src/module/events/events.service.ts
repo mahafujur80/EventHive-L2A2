@@ -1,4 +1,5 @@
 import { pool } from "../../db";
+import AppError from "../../utils/AppError";
 import { eventType } from "./events.interface";
 
 const createEventIntoDB = async (payload: eventType, userId: number) => {
@@ -58,11 +59,16 @@ const getSingleEventFromDB = async (id: number) => {
   return event.rows[0];
 };
 
-const updateEventIntoDB = async (payload: any, id: number) => {
+const updateEventIntoDB = async (payload: any, id: number, userId:number) => {
   const event = await pool.query(`SELECT * FROM events WHERE id=$1`, [id]);
   if (event.rowCount === 0) {
-    throw new Error("Event not found");
-  }
+    throw new AppError(404,"Event not found");
+  };
+
+  if(userId !== event.rows[0].organizer_id){
+   throw new AppError(403,"You are not authorized to update this event")
+  };
+  
 
   const { title, description, category, date, location, total_seats, price } =
     payload;

@@ -70,12 +70,13 @@ const getSingleEvent = async(req:Request, res:Response)=>{
   }
 };
 
-const updateEvent = async(req:Request, res:Response)=>{
+const updateEvent = async(req:Request, res:Response, next:NextFunction)=>{
 try {
   const {id} = req.params;
+  const {id:userId} = req.user!;
 
   const isEmpty = Object.keys(req.body).length === 0;
-  
+
   if(isEmpty){
  return sentResponse(res, {
     statusCode: 400,
@@ -84,7 +85,7 @@ try {
   })
   };
 
-  const result = await eventService.updateEventIntoDB(req.body, Number(id))
+  const result = await eventService.updateEventIntoDB(req.body, Number(id), Number(userId))
 
   sentResponse(res, {
     statusCode: 200,
@@ -93,11 +94,7 @@ try {
     data: result
   })
 } catch (error) {
-  sentResponse(res, {
-    statusCode: 500,
-    success: false,
-    message: error instanceof Error ? error.message : "something wrong!"
-  })
+  next(error)
 }
 };
 
