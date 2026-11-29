@@ -38,7 +38,17 @@ try {
 }
 };
 
+
+const cancelBooking = async(req:Request, res:Response, next:NextFunction)=>{
+try {
+  
+} catch (error) {
+  next(error)
+}
+};
+
 export const bookingController = {
   createBooking,
   getBooking,
+  cancelBooking
 };
