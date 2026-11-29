@@ -102,9 +102,32 @@ const updateEventIntoDB = async (payload: Partial<eventType>, id: number, userId
   return result.rows[0];
 };
 
+const deleteEventFromDB = async(id:number, userId:number)=>{
+
+  const event = await pool.query(`SELECT * FROM events WHERE id=$1`, [id]);
+  const confirmed = await pool.query(`SELECT * FROM bookings WHERE event_id=$1 AND status = 'confirmed'`,[id]);
+
+  if(event.rowCount === 0){
+    throw new AppError(404, "event not found !")
+  }
+
+  if(event.rows[0].organizer_id !== userId){
+    throw new AppError(400, "organizers cannot delete others event")
+  };
+
+  if(confirmed.rowCount !== 0){
+    throw new AppError(400, "you cannot delete your event with confirmed booking")
+  };
+
+  const result = await pool.query(`DELETE FROM events WHERE id=$1 RETURNING *`,[id]);
+
+  return result
+};
+
 export const eventService = {
   createEventIntoDB,
   getAllEventFromDB,
   getSingleEventFromDB,
   updateEventIntoDB,
+  deleteEventFromDB
 };

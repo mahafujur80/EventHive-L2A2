@@ -10,6 +10,7 @@ const router = Router();
 router.post("/", auth, verifyRole(userRole.organizer), eventController.createEvent )
 router.get("/", eventController.getAllEvent)
 router.get("/:id", eventController.getSingleEvent)
-router.patch("/:id",auth, verifyRole(userRole.organizer), eventController.updateEvent)
+router.patch("/:id",auth, verifyRole(userRole.organizer), eventController.updateEvent);
+router.delete("/:id", auth, verifyRole(userRole.organizer), eventController.deleteEvent)
 
 export const eventsRouter = router;
