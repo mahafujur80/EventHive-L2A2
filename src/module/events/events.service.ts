@@ -59,7 +59,7 @@ const getSingleEventFromDB = async (id: number) => {
   return event.rows[0];
 };
 
-const updateEventIntoDB = async (payload: any, id: number, userId:number) => {
+const updateEventIntoDB = async (payload: Partial<eventType>, id: number, userId:number) => {
   const event = await pool.query(`SELECT * FROM events WHERE id=$1`, [id]);
   if (event.rowCount === 0) {
     throw new AppError(404,"Event not found");
