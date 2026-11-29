@@ -7,6 +7,7 @@ import { userRole } from "../../types";
 const router = Router();
 //* /api/v1/bookings
 
-router.post("/", auth, verifyRole(userRole.attendee, userRole.organizer), bookingController.createBooking)
+router.post("/", auth, verifyRole(userRole.attendee, userRole.organizer), bookingController.createBooking);
+router.get("/", auth, verifyRole(userRole.attendee, userRole.organizer), bookingController.getBooking);
 
 export const bookingRouter = router;

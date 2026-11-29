@@ -22,6 +22,23 @@ const createBooking = async (
   }
 };
 
+const getBooking = async(req:Request, res:Response, next:NextFunction)=>{
+try {
+  const {id:userId} = req.user!;
+  const result = await bookingService.getMyEventFromDB(Number(userId));
+
+  sentResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Booking  Retrieved successfully",
+    data: result
+  })
+} catch (error) {
+  next(error)
+}
+};
+
 export const bookingController = {
   createBooking,
+  getBooking,
 };
