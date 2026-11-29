@@ -42,7 +42,7 @@ const getSingleEventFromDB = async (id: number) => {
   const event = await pool.query(`SELECT * FROM events  WHERE id=$1`, [id]);
 
   if (event.rows.length === 0) {
-    throw new Error("invalid id")
+    throw new Error("invalid id");
   }
 
   const organizer = await pool.query(`SELECT * FROM users WHERE id=$1`, [
@@ -58,8 +58,37 @@ const getSingleEventFromDB = async (id: number) => {
   return event.rows[0];
 };
 
+const updateEventIntoDB = async (payload: any, id: number) => {
+  const event = await pool.query(`SELECT * FROM events WHERE id=$1`, [id]);
+  if (event.rowCount === 0) {
+    throw new Error("Event not found");
+  }
+
+  const { title, description, category, date, location, total_seats, price } =
+    payload;
+  const query = `UPDATE events SET 
+  title = COALESCE($1, title),
+  description = COALESCE($2, description),
+  category = COALESCE($3, category),
+  date = COALESCE($4, date),
+  location = COALESCE($5, location),
+  total_seats = COALESCE($6, total_seats),
+  price = COALESCE($7, price),
+  available_seats = COALESCE($8, available_seats),
+  updated_at = NOW()
+
+  WHERE id = $9
+  RETURNING *
+   `;
+
+  const result = await pool.query(query, [title ?? null, description ?? null, category ?? null, date ?? null, location ?? null, total_seats ?? null, price ?? null, total_seats, id]);
+   
+  return result.rows[0];
+};
+
 export const eventService = {
   createEventIntoDB,
   getAllEventFromDB,
   getSingleEventFromDB,
+  updateEventIntoDB,
 };
