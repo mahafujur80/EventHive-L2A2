@@ -8,7 +8,8 @@ const createBooking = async (
   next: NextFunction,
 ) => {
   try {
-    const result = await bookingService.createBookingIntoDB(req.body);
+    const {id:userId} = req.user!;
+    const result = await bookingService.createBookingIntoDB(req.body, Number(userId));
 
     sentResponse(res, {
       statusCode: 201,

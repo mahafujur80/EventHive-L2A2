@@ -68,10 +68,20 @@ const updateEventIntoDB = async (payload: Partial<eventType>, id: number, userId
   if(userId !== event.rows[0].organizer_id){
    throw new AppError(403,"You are not authorized to update this event")
   };
-  
+  const { title, description, category, date, location, total_seats, price } = payload;
 
-  const { title, description, category, date, location, total_seats, price } =
-    payload;
+  let availableSeat: number | null = null
+
+  if(total_seats !== undefined){
+    const soldSeats = await pool.query(`SELECT COALESCE(SUM(tickets_booked)) AS sold FROM bookings WHERE event_id=$1 AND status = 'confirmed'`,[id])
+
+    const sold = Number(soldSeats.rows[0].sold)
+
+    availableSeat = total_seats - sold;
+  };
+  
+  
+  
   const query = `UPDATE events SET 
   title = COALESCE($1, title),
   description = COALESCE($2, description),
@@ -87,7 +97,7 @@ const updateEventIntoDB = async (payload: Partial<eventType>, id: number, userId
   RETURNING *
    `;
 
-  const result = await pool.query(query, [title ?? null, description ?? null, category ?? null, date ?? null, location ?? null, total_seats ?? null, price ?? null, total_seats, id]);
+  const result = await pool.query(query, [title ?? null, description ?? null, category ?? null, date ?? null, location ?? null, total_seats ?? null, price ?? null, availableSeat, id]);
    
   return result.rows[0];
 };
