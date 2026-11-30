@@ -70,6 +70,7 @@ const cancelBooking = async (
       statusCode: 200,
       success: true,
       message: "Cancel Successful",
+      data:result
     });
   } catch (error) {
     next(error);

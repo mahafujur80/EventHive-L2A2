@@ -91,6 +91,18 @@ if(new Date() > new Date(booking.rows[0].date)){
  throw new AppError(400, "booking cannot be cancelled after the event time has gone!")
 };
 
+if(booking.rows[0].status === "cancelled"){
+throw new AppError(409, "The request could not be completed")
+};
+
+const setAvailableSeats = booking.rows[0].tickets_booked;
+      await pool.query(`UPDATE events SET available_seats = available_seats + $1 WHERE id=$2`, [setAvailableSeats, booking.rows[0].event_id]);
+const result = await pool.query(`UPDATE bookings SET status='cancelled' WHERE id=$1 RETURNING * `,[bookingId]);
+
+
+
+ return result;
+
 };
 
 export const bookingService = {

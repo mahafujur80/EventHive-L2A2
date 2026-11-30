@@ -8,3 +8,23 @@ Method: PATCH and Url: /api/v1/bookings/6/cancel Request Time: 1796004608722Meth
  Method: PATCH and Url: /api/v1/bookings/6/cancel Request Time: 1796005436142
  Method: PATCH and Url: /api/v1/bookings/6/cancel Request Time: 1796005452816
  Method: PATCH and Url: /api/v1/bookings/6/cancel Request Time: 1796005952181
+ Method: GET and Url: /api/v1/events Request Time: 1796053188737
+ Method: GET and Url: /api/v1/bookings Request Time: 1796053210731
+ Method: POST and Url: /api/v1/auth/login Request Time: 1796053259581
+ Method: GET and Url: /api/v1/bookings Request Time: 1796053276673
+ Method: PATCH and Url: /api/v1/bookings/6/cancel Request Time: 1796053288863
+ Method: PATCH and Url: /api/v1/bookings/6/cancel Request Time: 1796053300438
+ Method: PATCH and Url: /api/v1/bookings/6/cancel Request Time: 1796053305113
+ Method: PATCH and Url: /api/v1/bookings/6/cancel Request Time: 1796053309099
+ Method: PATCH and Url: /api/v1/bookings/6/cancel Request Time: 1796053394789
+ Method: PATCH and Url: /api/v1/bookings/4/cancel Request Time: 1796053464048
+ Method: PATCH and Url: /api/v1/bookings/4/cancel Request Time: 1796053685038
+ Method: GET and Url: /api/v1/events/6 Request Time: 1796053770358
+ Method: GET and Url: /api/v1/events/2 Request Time: 1796053816166
+ Method: GET and Url: /api/v1/events/6 Request Time: 1796053861629
+ Method: PATCH and Url: /api/v1/bookings/2/cancel Request Time: 1796053868891
+ Method: GET and Url: /api/v1/events/6 Request Time: 1796053889509
+ Method: PATCH and Url: /api/v1/bookings/2/cancel Request Time: 1796054120731
+ Method: GET and Url: /api/v1/events/6 Request Time: 1796054205321
+ Method: PATCH and Url: /api/v1/bookings/3/cancel Request Time: 1796054621573
+ Method: GET and Url: /api/v1/events/6 Request Time: 1796054636607
