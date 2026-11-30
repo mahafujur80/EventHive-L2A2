@@ -28,3 +28,6 @@ Method: PATCH and Url: /api/v1/bookings/6/cancel Request Time: 1796004608722Meth
  Method: GET and Url: /api/v1/events/6 Request Time: 1796054205321
  Method: PATCH and Url: /api/v1/bookings/3/cancel Request Time: 1796054621573
  Method: GET and Url: /api/v1/events/6 Request Time: 1796054636607
+ Method: GET and Url: /api/v1/events/6 Request Time: 1796055450747
+ Method: GET and Url: /api/v1/bookings Request Time: 1796055461529
+ Method: PATCH and Url: /api/v1/bookings/1/cancel Request Time: 1796055488893

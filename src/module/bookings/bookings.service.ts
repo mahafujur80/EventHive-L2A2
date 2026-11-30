@@ -50,7 +50,6 @@ const createBookingIntoDB = async (payload: any, userId: number) => {
 };
 
 const getMyEventFromDB = async (userId: number) => {
-    
   const query = `SELECT 
                  b.id,
                  json_build_object(
@@ -67,46 +66,68 @@ const getMyEventFromDB = async (userId: number) => {
                   WHERE b.attendee_id = $1
                   ORDER BY b.created_at
                   `;
- const result = await pool.query(query,[userId])
+  const result = await pool.query(query, [userId]);
 
- if(result.rowCount === 0){
-    throw new AppError(404, "Booking Not Found!!")
- }
+  if (result.rowCount === 0) {
+    throw new AppError(404, "Booking Not Found!!");
+  }
 
- return result.rows;
+  return result.rows;
 };
 
+const cancelBookingIntoDB = async (bookingId: number, userId: number) => {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
 
-const cancelBookingIntoDB = async(bookingId:number, userId:number)=>{
-const booking = await pool.query(`SELECT * FROM bookings WHERE id=$1`,[bookingId]);
-if(booking.rowCount === 0){
-  throw new AppError(404, "Booking Not Found!")
-};
+    const booking = await client.query(`SELECT * FROM bookings WHERE id=$1`, [
+      bookingId,
+    ]);
+    if (booking.rowCount === 0) {
+      throw new AppError(404, "Booking Not Found!");
+    }
 
-if(userId !== booking.rows[0].attendee_id){
-  throw new AppError(403, "Forbidden")
-};
+    if (userId !== booking.rows[0].attendee_id) {
+      throw new AppError(403, "Forbidden");
+    }
 
-if(new Date() > new Date(booking.rows[0].date)){
- throw new AppError(400, "booking cannot be cancelled after the event time has gone!")
-};
+    if (new Date() > new Date(booking.rows[0].date)) {
+      throw new AppError(
+        400,
+        "booking cannot be cancelled after the event time has gone!",
+      );
+    }
 
-if(booking.rows[0].status === "cancelled"){
-throw new AppError(409, "The request could not be completed")
-};
+    if (booking.rows[0].status === "cancelled") {
+      throw new AppError(409, "The request could not be completed");
+    }
+    const setAvailableSeats = booking.rows[0].tickets_booked; //* total cancel seat
 
-const setAvailableSeats = booking.rows[0].tickets_booked;
-      await pool.query(`UPDATE events SET available_seats = available_seats + $1 WHERE id=$2`, [setAvailableSeats, booking.rows[0].event_id]);
-const result = await pool.query(`UPDATE bookings SET status='cancelled' WHERE id=$1 RETURNING * `,[bookingId]);
+    //? this is main
 
+    const result = await client.query(
+      `UPDATE bookings SET status='cancelled' WHERE id=$1 RETURNING * `,
+      [bookingId],
+    );
 
+    await client.query(
+      `UPDATE events SET available_seats = available_seats + $1 WHERE id=$2`,
+      [setAvailableSeats, booking.rows[0].event_id],
+    );
 
- return result;
+    // sob thik hole commit korbe
+    await client.query("COMMIT");
 
+    return result.rows[0];
+  } catch (error) {
+    await client.query("ROLLBACK");
+  } finally {
+    client.release();
+  }
 };
 
 export const bookingService = {
   createBookingIntoDB,
   getMyEventFromDB,
-  cancelBookingIntoDB
+  cancelBookingIntoDB,
 };
