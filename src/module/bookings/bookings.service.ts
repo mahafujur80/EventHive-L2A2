@@ -76,7 +76,25 @@ const getMyEventFromDB = async (userId: number) => {
  return result.rows;
 };
 
+
+const cancelBookingIntoDB = async(bookingId:number, userId:number)=>{
+const booking = await pool.query(`SELECT * FROM bookings WHERE id=$1`,[bookingId]);
+if(booking.rowCount === 0){
+  throw new AppError(404, "Booking Not Found!")
+};
+
+if(userId !== booking.rows[0].attendee_id){
+  throw new AppError(403, "Forbidden")
+};
+
+if(new Date() > new Date(booking.rows[0].date)){
+ throw new AppError(400, "booking cannot be cancelled after the event time has gone!")
+};
+
+};
+
 export const bookingService = {
   createBookingIntoDB,
   getMyEventFromDB,
+  cancelBookingIntoDB
 };

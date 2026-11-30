@@ -28,7 +28,7 @@ const auth = async (req: Request, res: Response, next: NextFunction) => {
       });
     };
 
-    req.user = decoded
+    req.user = decoded;
 
     next();
   } catch (error) {

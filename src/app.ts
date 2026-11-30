@@ -4,6 +4,7 @@ import { authRouter } from "./module/auth/auth.route";
 import { eventsRouter } from "./module/events/events.route";
 import globalErrorHandler from "./middleware/globalErrorHandler";
 import { bookingRouter } from "./module/bookings/bookings.route";
+import logger from "./middleware/logger";
 
 
 const app:Application = express();
@@ -12,6 +13,7 @@ app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({extended: true}));
 app.use(cors({origin: "*"}));
+app.use(logger)
 
 
 // routes
