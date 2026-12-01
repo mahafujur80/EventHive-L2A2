@@ -8,7 +8,7 @@ const auth = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const token = req.headers.authorization;
     if (!token) {
-      sentResponse(res, {
+     return sentResponse(res, {
         statusCode: 401,
         success: false,
         message: "unauthorize access",
@@ -21,7 +21,7 @@ const auth = async (req: Request, res: Response, next: NextFunction) => {
         SELECT * FROM users WHERE email=$1
         `,[decoded.email]);
     if(user.rowCount === 0){
-        sentResponse(res, {
+      return  sentResponse(res, {
         statusCode: 404,
         success: false,
         message: "user not found",
@@ -33,7 +33,7 @@ const auth = async (req: Request, res: Response, next: NextFunction) => {
     next();
   } catch (error) {
     console.log(error);
-    next();
+    next(error);
   }
 };
 

@@ -1,7 +1,8 @@
 import { pool } from "../../db";
 import AppError from "../../utils/AppError";
+import  { BookingType } from "./bookings.interface";
 
-const createBookingIntoDB = async (payload: any, userId: number) => {
+const createBookingIntoDB = async (payload: BookingType, userId: number) => {
   try {
     const { event_id, tickets_booked } = payload;
     const event = await pool.query(`SELECT * FROM events WHERE id=$1`, [
@@ -79,14 +80,15 @@ const cancelBookingIntoDB = async (bookingId: number, userId: number) => {
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
-
+    
     const booking = await client.query(`SELECT * FROM bookings WHERE id=$1`, [
       bookingId,
     ]);
+    console.log(booking.rowCount, "from cancel booking in")
+  
     if (booking.rowCount === 0) {
       throw new AppError(404, "Booking Not Found!");
     }
-
     if (userId !== booking.rows[0].attendee_id) {
       throw new AppError(403, "Forbidden");
     }
@@ -121,6 +123,7 @@ const cancelBookingIntoDB = async (bookingId: number, userId: number) => {
     return result.rows[0];
   } catch (error) {
     await client.query("ROLLBACK");
+    throw error;
   } finally {
     client.release();
   }

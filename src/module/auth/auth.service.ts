@@ -1,10 +1,11 @@
 import bcrypt from "bcryptjs";
-import { ICreateUser } from "./auth.interface";
 import { pool } from "../../db";
 import jwt from "jsonwebtoken";
 import config from "../../config";
+import { ICreateUser } from "./auth.interface";
 
-const createUserIntoDb = async (payload: ICreateUser) => {
+
+const createUserIntoDb = async (payload:ICreateUser) => {
   const { name, email, password, role } = payload;
   const hashPassword = await bcrypt.hash(password, 10);
   const query = `INSERT INTO users (name, email, password, role)

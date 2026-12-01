@@ -1,8 +1,7 @@
-import { NextFunction, Request, Response } from "express";
 import sentResponse from "../../utils/sentResponse";
-import auth from "../../middleware/auth.middleware";
 import { eventService } from "./events.service";
 import AppError from "../../utils/AppError";
+import  { NextFunction, Request, Response } from "express";
 
 const createEvent = async (req: Request, res: Response, next: NextFunction) => {
   try {

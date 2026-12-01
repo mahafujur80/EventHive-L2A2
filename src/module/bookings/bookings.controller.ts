@@ -1,7 +1,8 @@
-import { NextFunction, Request, Response } from "express";
+
 import { bookingService } from "./bookings.service";
 import sentResponse from "../../utils/sentResponse";
 import AppError from "../../utils/AppError";
+import  { NextFunction, Request, Response } from "express";
 
 const createBooking = async (
   req: Request,
