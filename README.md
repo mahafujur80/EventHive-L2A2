@@ -4,9 +4,9 @@ A RESTful Event Booking API built with Node.js, Express.js, TypeScript, and Post
 
 ## 🚀 Live Deployment
 
-- **Live API URL:** `YOUR_LIVE_DEPLOYMENT_URL`
-- **GitHub Repository:** `YOUR_GITHUB_REPOSITORY_URL`
-- **Interview Video:** `YOUR_INTERVIEW_VIDEO_URL`
+- **Live API URL:** https://event-hive-mrm.vercel.app/
+- **GitHub Repository:** https://github.com/mahafujur80/EventHive-L2A2
+- **Interview Video:** https://drive.google.com/drive/folders/14k9eTJLcevob5e3up-_DEeGHQQoyLGeb?usp=sharing
 
 ## 🛠️ Technologies Used
 
@@ -38,7 +38,7 @@ A RESTful Event Booking API built with Node.js, Express.js, TypeScript, and Post
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/mahafujur80/EventHive-L2A2
 cd EventHive
 ```
 
@@ -81,7 +81,7 @@ After successful login, the API returns an access token.
 For protected endpoints, include the token in the request header:
 
 ```http
-Authorization: Bearer YOUR_ACCESS_TOKEN
+Authorization: YOUR_ACCESS_TOKEN
 ```
 
 ### User Roles
@@ -103,7 +103,7 @@ Authorization: Bearer YOUR_ACCESS_TOKEN
 
 | Method | Endpoint | Access |
 |---|---|---|
-| POST | `/api/v1/auth/register` | Public |
+| POST | `/api/v1/auth/signup` | Public |
 | POST | `/api/v1/auth/login` | Public |
 
 #### Register User
@@ -232,9 +232,6 @@ The API uses appropriate HTTP status codes.
 | 409 | Conflict |
 | 500 | Internal Server Error |
 
-## 📹 Interview Video
-
-**Interview Video Link:** `YOUR_INTERVIEW_VIDEO_URL`
 
 ## 👨‍💻 Author
 
